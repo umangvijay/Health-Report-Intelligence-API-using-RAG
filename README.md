@@ -89,8 +89,8 @@ Patients often receive health/blood test reports with medical terminology they d
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/ai-doctor.git
-cd ai-doctor
+git clone https://github.com/umangvijay/Health-Report-Intelligence-API-using-RAG.git
+cd Health-Report-Intelligence-API-using-RAG
 
 # 2. Create virtual environment (recommended)
 python -m venv venv
@@ -102,8 +102,7 @@ venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 
 # 4. Configure environment
-cp .env.example .env
-# Edit .env and add your API keys
+# See section 6. Use local environment variables and synthetic data only.
 
 # 5. Run the server
 python api_simple.py
@@ -122,7 +121,7 @@ docker-compose up --build
 
 ## 6. Environment Variable Setup
 
-Copy `.env.example` to `.env` and configure:
+Configure provider variables locally in your shell. Do not add credentials or identifiable reports to version control. Review any existing configuration before starting the service.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
