@@ -442,3 +442,7 @@ This AI system is for **EDUCATIONAL AND INFORMATIONAL PURPOSES ONLY**.
 - Always consult qualified healthcare providers.
 - Do not use for diagnosis or treatment decisions.
 - If you have a medical emergency, call emergency services immediately.
+
+## License
+
+The [MIT License](LICENSE) covers Umang Vijay’s original code and accompanying documentation. Third-party code, models, datasets, trademarks and other assets retain their respective terms. The bundled [Meditron license](meditron/LICENSE) remains in effect for that component.
