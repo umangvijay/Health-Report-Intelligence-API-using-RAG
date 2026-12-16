@@ -1,34 +1,34 @@
 # Health Report Intelligence API
 
-> **ML Engineer Technical Assignment** — AI-powered RAG pipeline to upload, process, retrieve, and explain health report data.
+A FastAPI prototype for exploring how retrieval-augmented generation (RAG) works on a single report. Upload a synthetic PDF or text file, inspect extracted fields and compare an answer with the passages that support it.
 
----
+[Setup](#5-setup-instructions) · [Architecture](#4-architecture) · [API reference](#7-api-documentation) · [Limitations](#16-limitations)
 
-## 1. Project Overview
+## 1. Project overview
 
-A **FastAPI backend** that allows users to upload health reports (PDF/TXT), extracts text and structured health parameters, stores content in a vector database for semantic retrieval, and answers questions about the report using a Retrieval-Augmented Generation (RAG) pipeline — all while maintaining strict medical safety guardrails.
+The ingestion pipeline extracts text, splits it into chunks and associates each chunk with a report ID. When you ask a question, the retriever uses that ID to limit the search to the selected report. The response includes a `sources` field so you can check the evidence yourself.
 
-The system also includes an advanced AI Doctor module with ensemble models (Meditron, Mistral, BioGPT), image analysis, drug lookup, and RLHF training for continuous learning.
+## 2. Try one report end to end
 
----
+Use synthetic data only. This project is an educational prototype and does not provide medical advice.
 
-## 2. Problem Statement
+1. Start the local API using the [setup instructions](#5-setup-instructions). Open [the interactive API docs](http://localhost:8000/docs) and run `GET /health`.
+2. Save the following invented example as `sample.txt` and submit it through `POST /upload-report` using the `file` field.
 
-Patients often receive health/blood test reports with medical terminology they don't understand. This API:
+   ```text
+   Synthetic report A
+   Sample collected on 8 March 2026.
+   The sample was processed by Example Lab.
+   ```
 
-1. Accepts health report uploads (PDF or plain text).
-2. Extracts structured parameters (e.g., Hemoglobin: 13.5 g/dL — Normal).
-3. Answers natural-language questions grounded in the uploaded report.
-4. Returns source chunks so the user can verify what the answer is based on.
-5. **Never** diagnoses, prescribes medicine, or suggests treatment.
-
----
+3. Copy the returned `report_id` into [the question request](#73-ask-report). Ask “Which lab processed the sample?”
+4. Compare the returned passages with the line naming Example Lab. If `sources` is empty, treat the answer as unsupported and check the report ID and text extraction.
 
 ## 3. Tech Stack
 
 | Layer | Technology | Reason |
 |-------|-----------|--------|
-| Language | **Python 3.10+** | Mandatory per assignment |
+| Language | **Python 3.10+** | Runtime for the API and retrieval pipeline |
 | Backend | **FastAPI** | Async, auto-docs, Pydantic validation |
 | PDF Parsing | **pdfplumber** / PyPDF2 / PyMuPDF | Triple fallback for maximum compatibility |
 | Embeddings | **sentence-transformers** (`all-MiniLM-L6-v2`) | Lightweight, good quality, runs on CPU |
@@ -95,8 +95,7 @@ cd Health-Report-Intelligence-API-using-RAG
 # 2. Create virtual environment (recommended)
 python -m venv venv
 source venv/bin/activate   # Linux/Mac
-# or
-venv\Scripts\activate      # Windows
+# On Windows PowerShell, use .\venv\Scripts\Activate.ps1 instead
 
 # 3. Install dependencies
 pip install -r requirements.txt
